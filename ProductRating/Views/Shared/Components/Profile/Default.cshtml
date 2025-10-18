@@ -1,0 +1,33 @@
+﻿@model string
+@inject SystemInfoForSession SessionInfo
+
+<div class="nav-item dropdown text-white d-flex">
+    @if (SessionInfo.IsLoggedIn && SessionInfo.IsSuperAdmin)
+    {
+        <a class="nav-link" asp-action="Index" asp-controller="AdminDashboard" asp-area="Admin" style="margin-right:20px">
+            <i class="fas fa-home"></i> Admin Panel
+        </a>
+    }
+    <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">
+        <i class="fas fa-user"></i> @(SessionInfo.IsLoggedIn?Model:"")
+    </a>
+    @if (SessionInfo.IsLoggedIn)
+    {
+        <div class="dropdown-menu dropdown-menu-end">
+            <form id="logoutForm" asp-area="Identity" asp-page="/Account/Logout" asp-route-returnUrl="@Url.Action("Logout", "Home", new { area = "" })">
+                <button id="logout" type="submit" class="dropdown-item">Logout</button>
+            </form>
+        </div>
+    }
+    else
+    {
+        <div class="dropdown-menu dropdown-menu-end">
+            <form id="loginForm" asp-area="Identity" asp-page="/Account/Login" asp-route-returnUrl="@Url.Action("Index", "Home", new { area = "" })">
+                <button id="login" type="submit" class="dropdown-item">Login</button>
+            </form>
+            <form id="registerForm" asp-area="Identity" asp-page="/Account/Register" asp-route-returnUrl="@Url.Action("Index", "Home", new { area = "" })">
+                <button id="register" type="submit" class="dropdown-item">Register</button>
+            </form>
+        </div>
+    }
+</div>

@@ -1,0 +1,60 @@
+﻿@model ProductRating.Models.prd01category
+@{
+    bool IsEdit = Model != null && Model.prd01uin != 0;
+    Layout = "~/views/shared/_layout.cshtml";
+    ViewBag.Title = "Category: " + (IsEdit ? "Create" : "Update");
+}
+
+@using (Html.BeginForm("Save", null, FormMethod.Post, new { @class = "ajaxSubmit", enctype = "multipart/form-data", @data_callback = "RedirectToIndex" }))
+{
+    @Html.AntiForgeryToken()
+
+    <div class="container">
+        <div class="card card-style p-4 mx-auto" style="max-width: 500px;">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h5 class="mb-0"> @(IsEdit ? "Edit" : "New") Category</h5>
+                <a href="@Url.Action("Index")" class="btn-close" onclick="showLoading()" aria-label="Close"></a>
+            </div>
+
+            <div class="mb-3">
+                <input type="hidden" value="@(Model?.prd01uin)" name="prd01uin" />
+                <h6>Name</h6>
+                <input type="text" name="prd01name" value="@(Model?.prd01name)" class="form-control required" placeholder="Category Name" />
+            </div>
+
+            <div class="mb-3">
+                <h6>Display Order</h6>
+                <input type="text" name="prd01display_order" value="@(Model?.prd01display_order)" class="form-control number" placeholder="Display Order" />
+            </div>
+
+            <div class="mb-3">
+                <h6>Description</h6>
+                <textarea class="form-control" name="prd01description" rows="2" placeholder="Category Description">@(Model?.prd01description)</textarea>
+            </div>
+
+            <div class="mb-3">
+                <h6>Status</h6>
+                <div class="row">
+                    <label class="col-6 text-success">
+                        <input type="radio" name="prd01status" value="true" @(IsEdit && Model.prd01status == false ? "" : "checked")> Active
+                    </label>
+                    <label class="col-6 text-danger">
+                        <input type="radio" name="prd01status" value="false" @(IsEdit && Model.prd01status == false ? "checked" : "")> Inactive
+                    </label>
+                </div>
+            </div>
+
+            <div class="mb-3 text-center"><h6 class="DisplayMessage"></h6></div>
+
+            <div class="text-center">
+                <button type="submit" class="btn btn-success" value=""><i class="bi bi-check"></i> @(IsEdit ? "Update" : "Save")</button>
+            </div>
+        </div>
+    </div>
+}
+
+<script>
+    function RedirectToIndex(response) {
+        window.location.href = '@Url.Action("Index")';
+    }
+</script>

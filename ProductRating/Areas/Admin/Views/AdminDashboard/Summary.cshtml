@@ -1,0 +1,36 @@
+﻿@model ProductRating.Models.ViewModels.DashboardVM
+
+<div class="row">
+    <div class="col-md-3 col-sm-4 col-6 mt-2">
+        <a href="@Url.Action("Index", "Report")">
+            <div class="card text-center border border-success">
+                <div class="card-body">
+                    <h6>Total Reviews</h6>
+                    <h3 id="totalUsers">@(Model.TotalRating)</h3>
+                </div>
+            </div>
+        </a>
+    </div>
+
+    <div class="col-md-3 col-sm-4 col-6 mt-2">
+        <a href="@Url.Action("Index", "Category")">
+            <div class="card text-center border border-info">
+                <div class="card-body">
+                    <h6>Category</h6>
+                    <h3 id="totalBranches">@(Model.CategoryCount)</h3>
+                </div>
+            </div>
+        </a>
+    </div>
+
+    <div class="col-md-3 col-sm-4 col-6 mt-2">
+        <a href="@Url.Action("Index", "Product")">
+            <div class="card text-center border border-success">
+                <div class="card-body">
+                    <h6>Product</h6>
+                    <h3 id="totalDepartment">@(Model.ProductCount)</h3>
+                </div>
+            </div>
+        </a>
+    </div>
+</div>

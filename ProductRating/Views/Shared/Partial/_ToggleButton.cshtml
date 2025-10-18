@@ -1,0 +1,77 @@
+﻿<style>
+    .toggle-container {
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+    }
+
+    .switch {
+        position: relative;
+        display: inline-block;
+        width: 80px;
+        height: 36px;
+    }
+
+        .switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+    .slider {
+        position: absolute;
+        cursor: pointer;
+        background-color: #880000;
+        border-radius: 36px;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        transition: 0.4s;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 8px;
+        font-size: 14px;
+        color: white;
+        font-weight: bold;
+    }
+
+        .slider .on,
+        .slider .off {
+            width: 40%;
+            text-align: center;
+        }
+
+    .thumb {
+        position: absolute;
+        height: 28px;
+        width: 28px;
+        background-color: white;
+        border-radius: 50%;
+        top: 4px;
+        left: 4px;
+        transition: 0.4s;
+    }
+
+    input:checked + .slider {
+        background-color: #008878;
+    }
+
+        input:checked + .slider .thumb {
+            transform: translateX(44px);
+        }
+</style>
+
+
+<div class="toggle-container">
+    <label>Published</label>
+    <label class="switch">
+        <input type="checkbox" id="publishedToggle">
+        <div class="slider">
+            <span class="off">No</span>
+            <span class="on">Yes</span>
+            <div class="thumb"></div>
+        </div>
+    </label>
+</div>

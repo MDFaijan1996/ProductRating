@@ -1,0 +1,51 @@
+﻿@model ProductRating.Models.prd00size
+
+@{
+    bool IsEdit = Model != null && Model.prd00uin != 0;
+    Layout = "~/views/shared/_layout.cshtml";
+    ViewBag.Title = "Size: " + (IsEdit ? "Create" : "Update");
+}
+
+@using (Html.BeginForm("Save", null, FormMethod.Post, new { @class = "ajaxSubmit", enctype = "multipart/form-data", @data_callback = "RedirectToIndex" }))
+{
+    <input type="hidden" value="@(Model?.prd00uin)" name="prd00uin" />
+    @Html.AntiForgeryToken()
+
+    <div class="container">
+        <div class="card card-style p-4 mx-auto" style="max-width: 500px;">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h5 class="mb-0"> @(IsEdit ? "Edit" : "New") Size</h5>
+                <a href="@Url.Action("Index")" class="btn-close" onclick="showLoading()" aria-label="Close"></a>
+            </div>
+
+            <div class="mb-3">
+                <h6>Name</h6>
+                <input type="text" name="prd00size_name" value="@(Model?.prd00size_name)" class="form-control required" placeholder="Size Name" />
+            </div>
+
+            <div class="mb-3">
+                <h6>Status</h6>
+                <div class="row">
+                    <label class="col-6 text-success">
+                        <input type="radio" name="prd00status" value="true" @(IsEdit && Model.prd00status == false ? "" : "checked")> Active
+                    </label>
+                    <label class="col-6 text-danger">
+                        <input type="radio" name="prd00status" value="false" @(IsEdit && Model.prd00status == false ? "checked" : "")> Inactive
+                    </label>
+                </div>
+            </div>
+
+            <div class="mb-3 text-center"><h6 class="DisplayMessage"></h6></div>
+
+            <div class=" text-center">
+                <button type="submit" class="btn btn-success" value=""><i class="bi bi-check"></i> @(IsEdit ? "Update" : "Save")</button>
+            </div>
+        </div>
+    </div>
+}
+
+<script>
+    function RedirectToIndex(response) {
+        window.location.href = '@Url.Action("Index")';
+    }
+</script>

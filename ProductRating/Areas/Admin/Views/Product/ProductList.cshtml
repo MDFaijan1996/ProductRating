@@ -1,0 +1,62 @@
+﻿@model IEnumerable<ProductRating.Models.prd02product>
+@{
+}
+
+<div class="row g-4">
+    @if (!Model.Any())
+    {
+        <div class="alert alert-info">
+            No product has been set up yet. Please add a product to proceed.
+        </div>
+    }
+    @foreach (var data in Model)
+    {
+        <!-- Product Card Start -->
+        <div class="col-md-6 col-lg-4">
+            <div class="card menu-item product-card p-3">
+                <div class="d-flex justify-content-between">
+                    <div>
+                        <h5 class="card-title mb-1">@(data.prd02name)</h5>
+                        <span>Selling Price: Rs.@(data.prd_price)</span>
+                        <div class="d-flex align-items-center gap-2 mt-2">
+                            @* <span class="badge bg-secondary">@(data.prd01category?.prd01name)</span> *@
+                            @if (data.prd02status == true)
+                            {
+                                <span class="badge bg-info">Active</span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-danger">Inactive</span>
+                            }
+                            <i class="bi bi-eye edit-btn btn-secondary DisplayHideSection" data-target="#ProductDetails_@(data.prd02uin)"></i>
+                        </div>
+                    </div>
+                    <div class="text-end">
+                        <i class="bi bi-pencil edit-btn text-primary EditBtn margin-right-10" onclick="window.location.href='@Url.Action("Create", new { id = data.prd02uin })'"></i>
+                        <i class="bi bi-trash delete-btn text-danger DeleteBtn ajaxDeleteWithoutRemarks" href="@Url.Action("Delete", new { id = data.prd02uin })" data-callback="RedirectToIndex"></i>
+                    </div>
+                </div>
+
+                <div class="mt-3 d-none" id="ProductDetails_@(data.prd02uin)">
+                    @if (!string.IsNullOrEmpty(data.prd02description) && data.prd02description != "<p><br></p>")
+                    {
+                        <p class="text-muted mb-2">@Html.Raw(data.prd02description)</p>
+                    }
+                    @if (data.prd02has_size)
+                    {
+                        <hr />
+                        <div>
+                            <p class="mb-1"><strong>Sizes</strong></p>
+                            <ul class="list-group list-group-flush small">
+                                @foreach (var item in data.prd03product_sizes)
+                                {
+                                    <li class="list-group-item px-0">Size: @(item.prd00size?.prd00size_name), Price: @(item.prd03price) @(item.prd03quantity > 0 ? ", Qty: " + item.prd03quantity : "")</li>
+                                }
+                            </ul>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    }
+</div>

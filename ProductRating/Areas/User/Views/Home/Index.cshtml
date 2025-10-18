@@ -1,0 +1,77 @@
+﻿@model IEnumerable<ProductRating.Models.prd01category>
+
+@{
+    Layout = "~/views/shared/_UserLayout.cshtml";
+    ViewBag.Title = "Product: List";
+}
+
+@if (!Model.Any())
+{
+    <div id="noResults" class="text-center my-3 alert alert-info">
+        No product has been set up yet.
+    </div>
+}
+else
+{
+    <div class="mt-4">
+        <div class="row">
+            <div class="col-lg-12">
+                <div class="d-flex justify-content-end mb-3">
+                    <input type="text" id="productSearch" class="form-control SearchInput" placeholder="Search product...">
+                </div>
+                <div id="noResults" class="text-center my-3 alert alert-info" style="display:none;">
+                    No product found
+                </div>
+                <div class="overflow-auto">
+                    <ul class="nav nav-pills mb-3 flex-nowrap" id="orderTabs" role="tablist" style="white-space: nowrap;">
+                        @{
+                            int sn = 0;
+                        }
+                        @foreach (var data in Model)
+                        {
+                            <li class="nav-item" role="presentation">
+                                <a class="nav-link btn btn-outline-primary category-btn @(++sn == 1 ? "active" : "")" id="Menu_@(data.prd01uin)-tab" data-bs-toggle="pill" href="#Menu_@(data.prd01uin)" role="tab" aria-controls="Menu_@(data.prd01uin)" aria-selected="true">@(data.prd01name)</a>
+                            </li>
+                        }
+                    </ul>
+                </div>
+
+                <!-- Tab Content -->
+                <div class="tab-content" id="orderTabsContent">
+                    @{
+                        sn = 0;
+                    }
+                    @foreach (var data in Model)
+                    {
+                        <div class="tab-pane fade show @(++sn == 1 ? "active" : "")" id="Menu_@(data.prd01uin)" role="tabpanel" aria-labelledby="Menu_@(data.prd01uin)-tab">
+                            <div class="menu-header">@(data.prd01name)</div>
+                            <div class="ajaxLoad" data-url="@Url.Action("ProductList", new { id = data.prd01uin })">
+                                <div class="loader"></div>
+                            </div>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+}
+
+<div class="modal fade" id="ratingModal" aria-labelledby="ratingLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title fw-bold" id="ratingLabel">Processing...</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <div class="loader"></div>
+            </div>
+
+            <!-- Modal Footer -->
+            <div class="modal-footer">
+                <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
+            </div>
+
+        </div>
+    </div>
+</div>

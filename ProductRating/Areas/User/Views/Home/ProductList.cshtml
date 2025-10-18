@@ -1,0 +1,81 @@
+﻿@model IEnumerable<ProductRating.Models.prd02product>
+@inject SystemInfoForSession SessionInfo
+
+@{
+    var Currency = "Rs.";
+}
+
+<div class="row">
+    @if (!Model.Any())
+    {
+        <div class="alert alert-info">
+            No product has been set up yet.
+        </div>
+    }
+    @foreach (var data in Model)
+    {
+        <div class="col-md-3 col-sm-4 col-12">
+            <div class="card menu-item position-relative">
+                <div class="card-body">
+
+                    <!-- Product Images -->
+                    <div id="productImageCarousel@(data.prd02uin)" class="carousel slide" data-bs-ride="carousel">
+                        <div class="carousel-inner">
+                            @if (data.prd04product_images != null)
+                            {
+                                foreach (var image in data.prd04product_images)
+                                {
+                                    <div class="carousel-item @(image == data.prd04product_images.First() ? "active" : "")">
+                                        <div class="product-thumbnail">
+                                            <img src="@Url.Content(image.image_full_path)" class="d-block w-100" alt="Product Image">
+                                        </div>
+                                    </div>
+                                }
+                            }
+                        </div>
+                        <!-- Carousel Controls -->
+                        <button class="carousel-control-prev" type="button" data-bs-target="#productImageCarousel@(data.prd02uin)" data-bs-slide="prev">
+                            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                            <span class="visually-hidden">Previous</span>
+                        </button>
+                        <button class="carousel-control-next" type="button" data-bs-target="#productImageCarousel@(data.prd02uin)" data-bs-slide="next">
+                            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                            <span class="visually-hidden">Next</span>
+                        </button>
+                    </div>
+
+                    <!-- Product Name and Price -->
+                    <h5 class="card-title apply-ellipsis">@(data.prd02name)</h5>
+                    <div class="display-rating mb-2">
+                        @Html.Raw(data.GetRatingStar)
+                    </div>
+                    <div class="display-reviews mb-2">(@(data.TotalRating) Customer Reviews)</div>
+
+                    <p class="card-text">@(Currency)@(data.prd_price)</p>
+
+                    <!-- Buttons Section -->
+                    <div class="d-flex justify-content-between align-items-center p-2">
+                        @if (SessionInfo.IsLoggedIn)
+                        {
+                            <button class="btn btn-outline-info ViewDetails" data-target="ratingModal" data-url="@Url.Action("Rating", new { id = data.prd02uin })" data-bs-toggle="modal" data-bs-target="#ratingModal">
+                                Rate <i class="fas fa-thumbs-up"></i>
+                            </button>
+                        }
+                        else
+                        {
+                            <form id="registerForm" asp-area="Identity" asp-page="/Account/Login" asp-route-returnUrl="@Url.Action("Index", "ProductDetails", new { id = data.prd02uin })">
+                                <button class="btn btn-outline-info">
+                                    Rate <i class="fas fa-thumbs-up"></i>
+                                </button>
+                            </form>
+                        }
+                        <a class="btn btn-outline-primary" href="@Url.Action("Index", "ProductDetails", new { id = data.prd02uin })">
+                            <i class="fas fa-eye"></i> View Details
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+</div>
+

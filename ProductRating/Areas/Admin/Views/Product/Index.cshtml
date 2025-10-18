@@ -1,0 +1,62 @@
+﻿@model IEnumerable<ProductRating.Models.prd01category>
+
+@{
+    Layout = "~/views/shared/_layout.cshtml";
+    ViewBag.Title = "Product: List";
+}
+
+
+<div class="container">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h3 class="mb-0">Product</h3>
+        <a href="@Url.Action("Create")" class="btn btn-primary btn-md mt-2"><i class="bi bi-plus-lg me-1"></i>New Product</a>
+    </div>
+    @if (!Model.Any())
+    {
+        <div class="alert alert-info">
+            No category available. Click <a href="@Url.Action("Index", "Category")">category</a> to add new.
+        </div>
+    }
+
+    <div class="d-flex justify-content-end mb-3">
+        <input type="text" id="productSearch" class="form-control SearchInput" placeholder="Search product...">
+    </div>
+    <div id="noResults" class="text-center my-3 alert alert-info" style="display:none;">
+        No product found
+    </div>
+    <div class="overflow-auto">
+        <ul class="nav nav-pills mb-3 flex-nowrap" id="orderTabs" role="tablist" style="white-space: nowrap;">
+            @{
+                int sn = 0;
+            }
+            @foreach (var data in Model)
+            {
+                <li class="nav-item" role="presentation">
+                    <a class="nav-link btn btn-outline-primary category-btn @(++sn == 1 ? "active" : "")" id="Menu_@(data.prd01uin)-tab" data-bs-toggle="pill" href="#Menu_@(data.prd01uin)" role="tab" aria-controls="Menu_@(data.prd01uin)" aria-selected="true">@(data.prd01name)</a>
+                </li>
+            }
+        </ul>
+    </div>
+
+    <!-- Tab Content -->
+    <div class="tab-content" id="orderTabsContent">
+        @{
+            sn = 0;
+        }
+        @foreach (var data in Model)
+        {
+            <div class="tab-pane fade show @(++sn == 1 ? "active" : "")" id="Menu_@(data.prd01uin)" role="tabpanel" aria-labelledby="Menu_@(data.prd01uin)-tab">
+                @* <div class="menu-header">@(data.prd01name)</div> *@
+                <div class="ajaxLoad" data-url="@Url.Action("ProductList", new { id = data.prd01uin })">
+                    <div class="loader"></div>
+                </div>
+            </div>
+        }
+    </div>
+</div>
+
+<script>
+    function RedirectToIndex(response) {
+        window.location.href = '@Url.Action("Index")';
+    }
+</script>

@@ -1,0 +1,20 @@
+﻿<div id="ajaxDeleteWithoutRemarks" class="modal" tabindex="-1" role="dialog">
+    <form action="#" method="post" class="ajaxProcess noModal">
+        <div class="modal-dialog d-flex align-items-center justify-content-center" role="document">
+            <div class="modal-content">
+                <div class="modal-header bg-info text-white">
+                    <h5 class="modal-title">Are You Sure to Delete?</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <div class="mb-3 text-center"><h6 class="DisplayMessage"></h6></div>
+                    @Html.AntiForgeryToken()
+                </div>
+                <div class="modal-footer">
+                    <button type="submit" class="btn btn-danger"><i class="fa fa-check-circle"></i> Yes, Delete</button>
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal"><i class="fa fa-remove"></i> Cancel</button>
+                </div>
+            </div>
+        </div>
+    </form>
+</div>

@@ -1,0 +1,60 @@
+﻿@model IEnumerable<ProductRating.Models.rat01rating_reviews>
+
+<div class="table-responsive row  mt-4">
+    <table class="table table-hover my-0">
+        <thead>
+            <tr>
+                <th>
+                    S.N
+                </th>
+                <th>
+                    Review Date
+                </th>
+                <th>
+                    Review By
+                </th>
+                <th>
+                    Product Name
+                </th>
+                <th>
+                    Rating
+                </th>
+                <th>
+                    Review
+                </th>
+                <th>
+                    Review Category
+                </th>
+            </tr>
+        </thead>
+        <tbody>
+            @{
+                int sn = 0;
+            }
+            @foreach (var data in Model)
+            {
+                <tr>
+                    <td>@(++sn)</td>
+                    <td>
+                        @DateHelper.GetDateTime(data.rat01created_date)
+                    </td>
+                    <td>
+                        @(data.UserName)
+                    </td>
+                    <td>
+                        @(data.prd02product?.prd02name)
+                    </td>
+                    <td>
+                        @Html.Raw(data.GetRatingStar)
+                    </td>
+                    <td>
+                        @(data.rat01message)
+                    </td>
+                    <td>
+                        @(data.GetCategory)
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

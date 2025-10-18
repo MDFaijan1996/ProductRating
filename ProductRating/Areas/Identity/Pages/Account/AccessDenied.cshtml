@@ -1,0 +1,24 @@
+﻿@page
+@model AccessDeniedModel
+@{
+    ViewData["Title"] = "Access denied";
+    Layout = "_UserLayout";
+}
+<link href="~/css/identity.css" rel="stylesheet" />
+
+@* 
+<header>
+    <h1 class="text-danger">@ViewData["Title"]</h1>
+    <p class="text-danger">You do not have access to this resource.</p>
+</header> *@
+
+<main class="content">
+    <div class="container-fluid p-0">
+        <div class="confirmation-container ">
+            <img src="~/images/lock.png" alt="Mail Sent Icon">
+            <h2>@ViewData["Title"]</h2>
+            <p>You do not have access to this resource.</p>
+            <a id="home-page" asp-action="Index" asp-controller="Home" asp-area="User">Back to Home</a>
+        </div>
+    </div>
+</main>

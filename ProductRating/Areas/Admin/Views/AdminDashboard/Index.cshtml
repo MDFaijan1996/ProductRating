@@ -1,0 +1,10 @@
+﻿@model IEnumerable<ProductRating.Models.prd01category>
+
+@{
+    Layout = "~/views/shared/_Layout.cshtml";
+    ViewBag.Title = "Admin: Dashboard";
+}
+
+<div class="ajaxLoad" data-url="@Url.Action("Summary")"></div>
+
+<div class="ajaxLoad" data-url="@Url.Action("LatestReview")"></div>

@@ -1,0 +1,203 @@
+﻿@model ProductRating.Models.prd02product
+
+@{
+    Layout = "~/views/shared/_layout.cshtml";
+    bool IsEdit = Model != null && Model.prd02uin != 0;
+    ViewBag.Title = "Product: " + (IsEdit ? "Create" : "Update");
+}
+
+<div>
+    @using (Html.BeginForm("Save", null, FormMethod.Post, new { @class = "ajaxSubmit", enctype = "multipart/form-data", @data_callback = "RedirectToIndex" }))
+    {
+        @Html.AntiForgeryToken()
+        <input type="hidden" value="@(Model?.prd02uin)" name="prd02uin" />
+
+        <div class="">
+            <div class="card card-style p-4 mx-auto">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h5 class="mb-0">@(IsEdit ? "Edit" : "New") Product</h5>
+                    <a href="@Url.Action("Index")" class="btn-close" aria-label="Close"></a>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6 col-12">
+                        <div class="mb-3">
+                            <h6>Category</h6>
+                            @Html.DropDownList("prd02prd01uin", null, "--Select--", htmlAttributes: new { @class = "form-control search-select required", @Name = "prd02prd01uin" })
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 col-12">
+                        <div class="mb-3">
+                            <h6>Name</h6>
+                            <input type="text" name="prd02name" value="@(Model?.prd02name)" class="form-control required" placeholder="Product name" />
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 col-12">
+                        <div class="mb-3">
+                            <h6>Has Size</h6>
+                            <input type="checkbox" data-toggle="toggle" data-on="Yes" data-off="No" data-onstyle="success" data-offstyle="danger" name="prd02has_size" id="prd02has_size" @(Model != null && Model.prd02has_size ? "checked" : "") value="true">
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 col-12">
+                        <div class="mb-3">
+                            <h6>Status</h6>
+                            <div class="row">
+                                <label class="col-6 text-success">
+                                    <input type="radio" name="prd02status" value="true" @(IsEdit && Model.prd02status == false ? "" : "checked")> Active
+                                </label>
+                                <label class="col-6 text-danger">
+                                    <input type="radio" name="prd02status" value="false" @(IsEdit && Model.prd02status == false ? "checked" : "")> Inactive
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 col-12 EnableSizeDetails @(Model != null && Model.prd02has_size ? "" : "d-none")">
+                        <div class="">
+                            <h6>Sizes</h6>
+                        </div>
+                        <div id="SizeTemplateId">
+                            @if (Model != null)
+                            {
+                                foreach (var data in Model.prd03product_sizes)
+                                {
+                                    <div class="mb-2 justify-content-between align-items-center border rounded p-2" id="SizeTemplateId_p_@(data.prd03uin)">
+                                        <div class="table d-none"></div>
+                                        <input type="hidden" value="p_@(data.prd03uin)" name="prd03product_sizes.index" />
+                                        <div class="">
+                                            <div class="row">
+                                                <h6 class="col-10">Size</h6>
+                                                <div class="col-2 text-end">
+                                                    <i class="bi bi-trash delete-btn DynamicDivRemove" data-target="SizeTemplateId_p_@(data.prd03uin)"></i>
+                                                </div>
+                                            </div>
+                                            @Html.DropDownList("prd03product_sizes[p_" + data.prd03uin + "].prd03prd00uin", ViewBag.Sizes, "--Select--", new { @class = "form-control search-select required", @id = "prd03prd00uin_p_" + data.prd03uin })
+                                            <input type="hidden" class="selected_data" value="@(data?.prd03prd00uin)" />
+
+                                            <div class="EnableQuantity d-none">
+                                                <h6>Quantity</h6>
+                                                <input type="text" class="form-control number" value="@(data?.prd03quantity)" name="prd03product_sizes[p_@(data?.prd03uin)].prd03quantity" />
+                                            </div>
+
+                                            <h6>Selling Price</h6>
+                                            <input type="text" class="form-control required number" value="@(data?.prd03price)" name="prd03product_sizes[p_@(data?.prd03uin)].prd03price" />
+                                        </div>
+                                    </div>
+                                }
+                            }
+                        </div>
+
+                        <div class="mb-3 text-end">
+                            <button type="button" class="btn btn-light border btn-sm DynamicDivAdd" data-target="SizeTemplateId" data-template="SizeTemplate">Add size</button>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 col-12 ProductExtraDetails @(Model != null && Model.prd02has_size ? "d-none" : "")">
+                        <div class="mb-3">
+                            <h6>Selling Price</h6>
+                            <input type="text" name="prd02price" value="@(Model?.prd02price)" class="form-control number" placeholder="Price" />
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 col-12">
+                        <div class="mb-3">
+                            <h6>Product Description</h6>
+                            <textarea class="form-control" name="prd02description" rows="2" placeholder="Product description">@(Model?.prd02description)</textarea>
+                        </div>
+                    </div>
+
+
+                    <div class="col-12">
+                        <div class="">
+                            <h6>Images</h6>
+                        </div>
+                        <div class="row" id="ImageTemplateId">
+                            @if (Model != null)
+                            {
+                                @foreach (var data in Model.prd04product_images)
+                                {
+                                    <div class="col-6 mb-2 justify-content-between align-items-center border rounded p-2" id="ImageTemplateId_p_@(data.prd04uin)">
+                                        <div class="table d-none"></div>
+                                        <input type="hidden" value="p_@(data.prd04uin)" name="prd04product_images.index" />
+                                        <input type="hidden" value="@(data.prd04uin)" name="prd04product_images[p_@(data.prd04uin)].prd04uin" />
+                                        <div class="">
+                                            <div class="row">
+                                                <h6 class="col-10">Image</h6>
+                                                <div class="col-2 text-end">
+                                                    <i class="bi bi-trash delete-btn DynamicDivRemove" data-target="ImageTemplateId_p_@(data.prd04uin)"></i>
+                                                </div>
+                                            </div>
+
+                                            <img src="@Url.Content(data.image_full_path)" height="50" width="50" />
+                                            <input type="file" class="form-control" name="prd04product_images[p_@(data.prd04uin)].SelectedFile" />
+                                        </div>
+                                    </div>
+                                }
+                            }
+                        </div>
+
+                        <div class="mb-3 text-end">
+                            <button type="button" class="btn btn-light border btn-sm DynamicDivAdd" data-target="ImageTemplateId" data-template="ImageTemplate">Add Image</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mb-3 text-center"><h6 class="DisplayMessage"></h6></div>
+                <div class="text-center">
+                    <button type="submit" class="btn btn-success" value=""><i class="bi bi-check"></i> @(IsEdit ? "Update" : "Save")</button>
+                </div>
+            </div>
+        </div>
+    }
+
+
+
+    <template class="hidden" id="SizeTemplate">
+        <div class="mb-2 justify-content-between align-items-center border rounded p-2" id="SizeTemplateId_{i}">
+            <div class="table d-none"></div>
+            <input value="{i}" name="prd03product_sizes.index" type="hidden" />
+            <div>
+                <div class="row">
+                    <h6 class="col-10">Size</h6>
+                    <div class="col-2 text-end">
+                        <i class="bi bi-trash delete-btn DynamicDivRemove" data-target="SizeTemplateId_{i}"></i>
+                    </div>
+                </div>
+                @Html.DropDownList("prd03product_sizes[{i}].prd03prd00uin", ViewBag.Sizes, "--Select--", new { @class = "form-control search-select required", @id = "prd03prd00uin_{i}" })
+
+                <h6>Price</h6>
+                <input type="text" class="form-control required number" name="prd03product_sizes[{i}].prd03price" />
+            </div>
+
+        </div>
+        <script>
+            $(document).ready(function () {
+                ReApplyMajorJSComponents();
+            });
+        </script>
+    </template>
+
+    <template class="hidden" id="ImageTemplate">
+        <div class="col-6 mb-2 justify-content-between align-items-center border rounded p-2" id="ImageTemplateId_{i}">
+            <div class="table d-none"></div>
+            <input value="{i}" name="prd04product_images.index" type="hidden" />
+            <div class="row">
+                <h6 class="col-10">Image</h6>
+                <div class="col-2 text-end">
+                    <i class="bi bi-trash delete-btn DynamicDivRemove" data-target="ImageTemplateId_{i}"></i>
+                </div>
+            </div>
+            <label>Select Image</label>
+            <input type="file" name="prd04product_images[{i}].SelectedFile" class="form-control required" />
+        </div>
+    </template>
+</div>
+
+<script>
+    function RedirectToIndex(response) {
+        window.location.href = '@Url.Action("Index")';
+    }
+</script>

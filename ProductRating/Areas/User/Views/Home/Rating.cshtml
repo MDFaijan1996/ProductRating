@@ -1,0 +1,59 @@
+﻿@model ProductRating.Models.prd02product
+@inject SystemInfoForSession SessionInfo
+
+<div class="modal-dialog modal-dialog-centered" role="document">
+    <div class="modal-content card" style="background-color: #f9f9f9;">
+        <div class="modal-header flex-direction-column text-center border-bottom-0">
+            <h2>@(Model?.prd02name)</h2>
+        </div>
+        @using (Html.BeginForm("SubmitReview", "Home", FormMethod.Post, new { @class = "ajaxSubmit", @id = "ReviewForm", @data_callback = "ReloadPage" }))
+        {
+            <input type="hidden" value="@(Model?.prd02uin)" name="rat01prd02uin" />
+            <div class="modal-body pt-0 card-body" style="color: #504410;">
+                <div class="profile-card">
+                    <img src="@Url.Content("~/images/default-profile.png")" alt="Profile Image" class="profile-img">
+                    <div class="profile-info">
+                        <div class="profile-name">@(SessionInfo?.UserName)</div>
+                        <div class="profile-status">Posting publicly</div>
+                    </div>
+                </div>
+
+                <div class="form-group text-center mt-4" style="font-size: 1.06em;">
+                    <div class="d-flex">
+                        <fieldset class="rating" id="rating">
+
+                            @Html.RadioButton("rat01rating", "5", new { @id = "star5", @checked = "checked" })
+                            <label class="full" for="star5" title="5 stars"></label>
+
+                            @Html.RadioButton("rat01rating", "4", new { @id = "star4" })
+                            <label class="full" for="star4" title="4 stars"></label>
+
+                            @Html.RadioButton("rat01rating", "3", new { @id = "star3" })
+                            <label class="full" for="star3" title="3 stars"></label>
+
+                            @Html.RadioButton("rat01rating", "2", new { @id = "star2" })
+                            <label class="full" for="star2" title="2 stars"></label>
+
+                            @Html.RadioButton("rat01rating", "1", new { @id = "star1" })
+                            <label class="full" for="star1" title="1 star"></label>
+                            @Html.RadioButton("rat01rating", "0", new { @id = "star0", @class = "d-none", @checked = "checked" })
+
+                            @Html.ValidationMessage("rat01rating", "", new { @class = "text-danger" })
+                        </fieldset>
+                    </div>
+                </div>
+
+                <div class="form-group mt-4">
+                    <textarea class="form-control" id="reviewMessage" rows="4" placeholder="Enter your feedback" name="rat01message"></textarea>
+                </div>
+
+                <div class="mb-3 text-center"><h6 class="DisplayMessage text-white"></h6></div>
+
+                <div class="modal-footer card-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal"> <i class="fas fa-times"></i> Close</button>
+                    <button type="submit" class="btn btn-success"> <i class="fa fa-check"></i> Submit</button>
+                </div>
+            </div>
+        }
+    </div>
+</div>

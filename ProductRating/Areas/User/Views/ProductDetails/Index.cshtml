@@ -1,0 +1,151 @@
+﻿@model ProductRating.Models.prd02product
+@inject SystemInfoForSession SessionInfo
+
+@{
+    Layout = "~/views/shared/_UserLayout.cshtml";
+    ViewBag.Title = "Product: Details";
+    var CurrentUserReview = Model.rat01rating_reviews.FirstOrDefault(x => x.UserId == SessionInfo.UserId);
+}
+
+<div class="mt-4">
+    <a href="@Url.Action("Index", "Home")" class="inline-flex items-center justify-center p-2">
+        <i class="fa fa-arrow-left"></i> Back
+    </a>
+    <div class="row">
+        <!-- Carousel for Multiple Images -->
+        <div class="col-md-4">
+            <!-- Carousel Wrapper with Border -->
+            <div class="carousel-wrapper border p-3 rounded shadow-sm">
+                <div id="productCarousel" class="carousel slide" data-bs-ride="carousel">
+                    <div class="carousel-inner">
+                        @if (Model.prd04product_images != null)
+                        {
+                            foreach (var image in Model.prd04product_images)
+                            {
+                                <div class="carousel-item @(image == Model.prd04product_images.First() ? "active" : "")">
+                                    <img src="@Url.Content(image.image_full_path)" class="d-block w-100 carousel-img" alt="@(Model.prd02name)">
+                                </div>
+                            }
+                        }
+                    </div>
+                    <button class="carousel-control-prev" type="button" data-bs-target="#productCarousel" data-bs-slide="prev">
+                        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                        <span class="visually-hidden">Previous</span>
+                    </button>
+                    <button class="carousel-control-next" type="button" data-bs-target="#productCarousel" data-bs-slide="next">
+                        <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                        <span class="visually-hidden">Next</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Thumbnails Wrapper with Border -->
+            <div class="thumbnails-wrapper border-top pt-3 mt-3">
+                <div class="row">
+                    @if (Model.prd04product_images != null && Model.prd04product_images.Count() > 1)
+                    {
+                        int index = 0;
+                        foreach (var image in Model.prd04product_images)
+                        {
+                            <div class="col-3">
+                                <img src="@Url.Content(image.image_full_path)" class="img-fluid thumbnail" alt="@(Model.prd02name)" data-bs-target="#productCarousel" data-bs-slide-to="@index" style="cursor:pointer;">
+                            </div>
+                            index++;
+                        }
+                    }
+                </div>
+            </div>
+        </div>
+
+        <!-- Product Info -->
+        <div class="col-md-8">
+            <h2>@(Model.prd02name)</h2>
+            <div class="d-flex align-items-center mb-3">
+                <span class="">@Html.Raw(Model.GetRatingStar)</span>
+                <span class="ms-2">(@(Model.TotalRating) Customer Reviews)</span>
+            </div>
+            <p class="product-info">
+                @Html.Raw(Model.prd02description)
+            </p>
+            <p class="product-price">Rs @(Model.prd_price)</p>
+
+            @if (SessionInfo.IsLoggedIn)
+            {
+                <button id="OpenRatingModal" class="btn btn-outline-info" data-bs-toggle="modal" data-bs-target="#ratingModal">
+                    Rate <i class="fas fa-thumbs-up"></i>
+                </button>
+            }
+            else
+            {
+                <form id="registerForm" asp-area="Identity" asp-page="/Account/Login" asp-route-returnUrl="@Url.Action("Index", "ProductDetails", new { id = Model.prd02uin })">
+                    <button class="btn btn-outline-info">
+                        Rate <i class="fas fa-thumbs-up"></i>
+                    </button>
+                </form>
+            }
+        </div>
+
+        <h3 class="mt-4">Reviews</h3>
+        @if (!Model.rat01rating_reviews.Any())
+        {
+            <div class="alert alert-info">
+                No reviews has been received yet.
+            </div>
+        }
+        @foreach (var data in Model.rat01rating_reviews)
+        {
+            <div class="card">
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-2">
+                            <img src="@Url.Content("~/images/default-profile.png")" alt="Profile Image" class="profile-img">
+                            <div class="profile-name">@(data?.UserName)</div>
+                        </div>
+                        <div class="col-10">
+                            <div class="profile-status">@Html.Raw(data?.GetRatingStar)</div>
+                            <p>@Html.Raw(data?.rat01message)</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+
+    <div class="modal fade ajaxLoad" data-url="@Url.Action("Rating", "Home", new { id = Model.prd02uin })" id="ratingModal" aria-labelledby="ratingLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title fw-bold" id="ratingLabel">Processing...</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="loader"></div>
+                </div>
+
+                <!-- Modal Footer -->
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+
+@if (SessionInfo.IsLoggedIn && CurrentUserReview == null)
+{
+    <script>
+        $(document).ready(function(){
+            $("#OpenRatingModal").click();
+        });
+    </script>
+}
+
+<script>
+    document.querySelectorAll('.thumbnail').forEach((thumbnail, index) => {
+        thumbnail.addEventListener('click', () => {
+            $('#productCarousel').carousel(index);
+        });
+    });
+</script>
